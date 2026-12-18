@@ -161,6 +161,23 @@
   figcaption b { color: var(--yellow); font-weight: normal; }
   .arrow { font-size: 40px; align-self: center; color: var(--yellow); }
 
+  /* ---- voxel php logo, crossy-road style ---- */
+  .logo { position: relative; z-index: 11; width: min(640px, 92vw); margin: 8px auto 40px; }
+  .logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .logo .hop { transform-origin: 50% 100%; transform-box: fill-box; animation: hop 3.2s cubic-bezier(.3,.7,.4,1) infinite; }
+  .logo .shadow { transform-origin: center; transform-box: fill-box; animation: shadow 3.2s cubic-bezier(.3,.7,.4,1) infinite; }
+  @keyframes hop {
+    0%, 62% { transform: translateY(0) scale(1, 1); }
+    70%     { transform: translateY(0) scale(1.06, .88); }
+    80%     { transform: translateY(-14%) scale(.97, 1.05); }
+    90%     { transform: translateY(0) scale(1.04, .93); }
+    96%,100%{ transform: translateY(0) scale(1, 1); }
+  }
+  @keyframes shadow {
+    0%, 70% { transform: scale(1); opacity: .35; }
+    80%     { transform: scale(.75); opacity: .18; }
+    90%,100%{ transform: scale(1); opacity: .35; }
+  }
   footer { font-family: "VT323", monospace; font-size: 20px; color: #8a8fb0; margin-top: 64px; line-height: 1.4; }
   footer a { color: var(--purple); }
   .hit { display: inline-block; background: #000; color: var(--green); padding: 2px 8px; border: 2px solid #444; letter-spacing: 2px; }
@@ -168,6 +185,7 @@
 </head>
 <body>
 <main>
+  <div class="logo" id="logo" role="img" aria-label="php logo, made of voxels"></div>
   <div class="sign">
     <h1>THIS WORKPLACE HAS GONE</h1>
     <div class="counter" id="counter" aria-live="polite"><div class="digit">?</div></div>
@@ -200,6 +218,59 @@
     &lt;?php echo "best viewed at 800x600"; ?&gt;</p>
   </footer>
 </main>
+<script>
+// Voxel php logo: every block placed by hand. Well, by loop.
+(function () {
+  var W = 41, H = 21, S = 16, DX = 9, DY = 9;
+  var glyphs = {
+    p: ["......","......","#####.","##..##","##..##","##..##","#####.","##....","##...."],
+    h: ["##....","##....","#####.","##..##","##..##","##..##","##..##","......","......"]
+  };
+  var vox = {};
+  function put(c, r, z, kind) { vox[c + "," + r + "," + z] = kind; }
+  function has(c, r, z) { return vox[c + "," + r + "," + z]; }
+
+  // the oval, two blocks deep
+  var cx = (W - 1) / 2, cy = (H - 1) / 2, a = W / 2, b = H / 2;
+  for (var r = 0; r < H; r++) for (var c = 0; c < W; c++) {
+    var dx = (c - cx) / a, dy = (r - cy) / b;
+    if (dx * dx + dy * dy <= 1) { put(c, r, 1, "o"); put(c, r, 2, "o"); }
+  }
+  // the letters, popping out one block in front
+  var word = ["p", "h", "p"], ox = Math.round((W - 22) / 2), oy = Math.round((H - 9) / 2);
+  word.forEach(function (g, i) {
+    glyphs[g].forEach(function (row, rr) {
+      row.split("").forEach(function (ch, cc) { if (ch === "#") put(ox + i * 8 + cc, oy + rr, 0, "l"); });
+    });
+  });
+
+  var pal = {
+    o: { front: "#8892bf", top: "#b4bbe6", side: "#5d6799" },
+    l: { front: "#262838", top: "#4d5170", side: "#14151f" }
+  };
+  var keys = Object.keys(vox).map(function (k) { return k.split(",").map(Number); });
+  // painter's order: far to near, bottom to top, left to right
+  keys.sort(function (p, q) { return (q[2] - p[2]) || (q[1] - p[1]) || (p[0] - q[0]); });
+
+  function poly(pts, fill) {
+    return '<polygon points="' + pts.map(function (p) { return p[0] + "," + p[1]; }).join(" ") + '" fill="' + fill + '"/>';
+  }
+  var out = "";
+  keys.forEach(function (k) {
+    var c = k[0], r = k[1], z = k[2], col = pal[vox[k.join(",")]];
+    var X = c * S + z * DX, Y = r * S - z * DY + 2 * DY;
+    if (!has(c, r - 1, z)) out += poly([[X, Y], [X + S, Y], [X + S + DX, Y - DY], [X + DX, Y - DY]], col.top);
+    if (!has(c + 1, r, z)) out += poly([[X + S, Y], [X + S + DX, Y - DY], [X + S + DX, Y + S - DY], [X + S, Y + S]], col.side);
+    if (!has(c, r, z - 1)) out += poly([[X, Y], [X + S, Y], [X + S, Y + S], [X, Y + S]], col.front);
+  });
+
+  var vw = W * S + 3 * DX, vh = H * S + 2 * DY + 40;
+  document.getElementById("logo").innerHTML =
+    '<svg viewBox="0 0 ' + vw + " " + vh + '" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<ellipse class="shadow" cx="' + (vw / 2 + 6) + '" cy="' + (H * S + 2 * DY + 18) + '" rx="' + (W * S * 0.42) + '" ry="14" fill="#000"/>' +
+    '<g class="hop">' + out + "</g></svg>";
+})();
+</script>
 <script>
 (function () {
   // php.net launched its "modern web theme" on 2013-11-19.
