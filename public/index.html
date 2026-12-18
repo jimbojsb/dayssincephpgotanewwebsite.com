@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!--
+
+ ██████╗ ██╗  ██╗    ███████╗███╗   ██╗ █████╗ ██████╗ ███████╗
+██╔═══██╗██║  ██║    ██╔════╝████╗  ██║██╔══██╗██╔══██╗██╔════╝
+██║   ██║███████║    ███████╗██╔██╗ ██║███████║██████╔╝███████╗
+██║   ██║██╔══██║    ╚════██║██║╚██╗██║██╔══██║██╔═══╝ ╚════██║
+╚██████╔╝██║  ██║    ███████║██║ ╚████║██║  ██║██║     ███████║
+ ╚═════╝ ╚═╝  ╚═╝    ╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝     ╚══════╝
+          YOU VIEWED SOURCE. OF COURSE YOU DID. YOU WRITE PHP.
+
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║                                                                  ║
+  ║   ~*~ THIS WEBSITE WAS ARTISANALLY CRAFTED WITH CLAUDE ~*~       ║
+  ║                                                                  ║
+  ║   Each pixel lovingly hand-placed by a large language model.     ║
+  ║   Small-batch. Farm-to-table. Single-origin HTML.                ║
+  ║   Locally sourced divs, free-range JavaScript, no frameworks     ║
+  ║   were harmed in the making of this counter.                     ║
+  ║                                                                  ║
+  ╚══════════════════════════════════════════════════════════════════╝
+
+                        .-~~~~~~~~~-._       _.-~~~~~~~~~-.
+                    __.'              ~.   .~              `.__
+                  .'//    ARTISANAL     \./    WITH CLAUDE    \\`.
+                .'//                     |                     \\`.
+              .'// .-~"""""""~~~~-._     |     _,-~~~~"""""""~-. \\`.
+            .'//.-"                 `-.  |  .-'                 "-.\\`.
+          .'//______.============-..   \ | /   ..-============.______\\`.
+        .'______________________________\|/______________________________`.
+
+       _____ _                 _
+      / ____| |               | |       ___  ___  ___  ___  ___  ___
+     | |    | | __ _ _   _  __| | ___   |  ||  ||  ||  ||  ||  ||  |
+     | |    | |/ _` | | | |/ _` |/ _ \  |__||__||__||__||__||__||__|
+     | |____| | (_| | |_| | (_| |  __/   hand-thrown on a pottery
+      \_____|_|\__,_|\__,_|\__,_|\___|   wheel of pure inference
+
+       .--------------------------------------------------------.
+       |  [x] artisanal       [x] bespoke        [x] curated     |
+       |  [x] heirloom        [x] small-batch    [x] gluten-free |
+       |  [x] organic tokens  [ ] a new php.net design           |
+       '--------------------------------------------------------'
+
+                  (\_/)
+                  (o.o)   "I counted every single day
+                  (> <)    by hand. Artisanally."  -- Claude
+
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Days Since PHP Got A New Website</title>
+<meta name="description" content="A counter of the days since php.net last got a new website (2013-11-19).">
+<meta property="og:title" content="Days Since PHP Got A New Website">
+<meta property="og:description" content="php.net last got a redesign on 2013-11-19. We're counting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1b1a2e;
+    --purple: #8892bf;
+    --purple-dark: #4f5b93;
+    --ink: #f2f2f2;
+    --yellow: #ffd33d;
+    --red: #ff4d6d;
+    --green: #50fa7b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Press Start 2P", monospace;
+    image-rendering: pixelated;
+    min-height: 100vh;
+    text-align: center;
+    -webkit-font-smoothing: none;
+    font-smooth: never;
+    /* chunky pixel grid background */
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 2px, transparent 2px);
+    background-size: 16px 16px;
+  }
+  /* CRT scanlines */
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.18) 0 2px, transparent 2px 4px);
+    z-index: 10;
+  }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 16px 64px; }
+
+  .sign {
+    display: inline-block;
+    background: var(--purple-dark);
+    padding: 28px 24px 24px;
+    margin-top: 24px;
+    border: 8px solid #000;
+    box-shadow:
+      0 0 0 8px var(--purple),
+      0 0 0 16px #000,
+      16px 16px 0 16px rgba(0,0,0,.5);
+  }
+  .sign h1 {
+    font-size: clamp(12px, 2.6vw, 22px);
+    line-height: 1.8;
+    margin: 0 0 20px;
+    color: var(--ink);
+    text-shadow: 4px 4px 0 #000;
+  }
+  .counter {
+    display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+    margin: 8px 0 18px;
+  }
+  .digit {
+    font-family: "VT323", monospace;
+    font-size: clamp(64px, 14vw, 150px);
+    line-height: 1;
+    width: 0.9em;
+    padding: 6px 0 0;
+    background: #000;
+    color: var(--red);
+    text-shadow: 0 0 12px rgba(255,77,109,.7);
+    border: 4px solid #333;
+    box-shadow: inset 0 -6px 0 #111, 6px 6px 0 #000;
+  }
+  .unit { font-size: clamp(14px, 3vw, 28px); color: var(--yellow); text-shadow: 4px 4px 0 #000; margin: 0; }
+  .since { font-size: 10px; line-height: 2; margin-top: 18px; color: #c9cdea; }
+  .blink { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .detail { font-family: "VT323", monospace; font-size: 26px; color: var(--green); margin: 40px 0 8px; }
+  .detail span { color: var(--yellow); }
+
+  .marquee {
+    overflow: hidden; white-space: nowrap;
+    background: #000; border-top: 4px solid var(--purple); border-bottom: 4px solid var(--purple);
+    margin: 40px -16px; padding: 10px 0;
+    font-size: 12px; color: var(--yellow);
+  }
+  .marquee > div { display: inline-block; padding-left: 100%; animation: scroll 28s steps(280) -12s infinite; }
+  @keyframes scroll { to { transform: translateX(-100%); } }
+
+  h2 { font-size: 14px; color: var(--purple); text-shadow: 3px 3px 0 #000; margin: 48px 0 24px; line-height: 1.8; }
+  .compare { display: flex; justify-content: center; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+  figure { margin: 0; }
+  figure img {
+    display: block;
+    width: 320px; max-width: 80vw; height: auto;
+    image-rendering: pixelated;
+    border: 6px solid #000;
+    box-shadow: 0 0 0 6px var(--purple), 12px 12px 0 6px rgba(0,0,0,.6);
+  }
+  figcaption { font-size: 10px; margin-top: 22px; line-height: 2; }
+  figcaption b { color: var(--yellow); font-weight: normal; }
+  .arrow { font-size: 40px; align-self: center; color: var(--yellow); }
+
+  footer { font-family: "VT323", monospace; font-size: 20px; color: #8a8fb0; margin-top: 64px; line-height: 1.4; }
+  footer a { color: var(--purple); }
+  .hit { display: inline-block; background: #000; color: var(--green); padding: 2px 8px; border: 2px solid #444; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="sign">
+    <h1>THIS WORKPLACE HAS GONE</h1>
+    <div class="counter" id="counter" aria-live="polite"><div class="digit">?</div></div>
+    <p class="unit">DAYS</p>
+    <p class="since">WITHOUT php.net GETTING A NEW WEBSITE<span class="blink">_</span></p>
+  </div>
+
+  <p class="detail" id="detail">&nbsp;</p>
+
+  <div class="marquee"><div>
+    ★ LAST REDESIGN: 2013-11-19 ★ BOOTSTRAP 2 IS STILL BOOTSTRAPPING ★ "WE ARE USING GOOGLE FONTS AND BOOTSTRAP FOR OUR THEME BASE" ★ PHP 5.5.6 WAS CURRENT ★ BEST VIEWED IN NETSCAPE NAVIGATOR ★ PLEASE SIGN OUR GUESTBOOK ★
+  </div></div>
+
+  <h2>THE LAST GREAT REDESIGN</h2>
+  <div class="compare">
+    <figure>
+      <img src="img/before.png" width="256" height="320" alt="php.net homepage before 2013-11-19">
+      <figcaption><b>BEFORE</b><br>2013-11-18</figcaption>
+    </figure>
+    <div class="arrow">&#9654;</div>
+    <figure>
+      <img src="img/after.png" width="256" height="320" alt="php.net homepage after 2013-11-19">
+      <figcaption><b>AFTER</b><br>2013-11-19<br>(STILL CURRENT)</figcaption>
+    </figure>
+  </div>
+
+  <footer>
+    <p>VISITORS: <span class="hit" id="hits">000000</span></p>
+    <p>(C) 2013&ndash;<span id="year"></span> nobody's redesign committee<br>
+    &lt;?php echo "best viewed at 800x600"; ?&gt;</p>
+  </footer>
+</main>
+<script>
+(function () {
+  // php.net launched its "modern web theme" on 2013-11-19.
+  var START = Date.UTC(2013, 10, 19);
+  var DAY = 86400000;
+
+  function tick() {
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.floor((today - START) / DAY);
+
+    var counter = document.getElementById('counter');
+    var html = '';
+    String(days).split('').forEach(function (d) { html += '<div class="digit">' + d + '</div>'; });
+    if (counter.getAttribute('data-days') !== String(days)) {
+      counter.innerHTML = html;
+      counter.setAttribute('data-days', days);
+    }
+
+    var ms = now.getTime() - START;
+    var years = (ms / (365.2425 * DAY)).toFixed(8);
+    var secs = Math.floor(ms / 1000).toLocaleString('en-US');
+    document.getElementById('detail').innerHTML =
+      '<span>' + years + '</span> YEARS &middot; <span>' + secs + '</span> SECONDS';
+    document.getElementById('year').textContent = now.getFullYear();
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  // A completely fake, extremely authentic hit counter.
+  var hits = 1337 + Math.floor((Date.now() - START) / 60000);
+  document.getElementById('hits').textContent = String(hits).padStart(8, '0');
+})();
+</script>
+</body>
+</html>
